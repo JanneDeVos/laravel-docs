@@ -2,42 +2,42 @@
 
 - [Introduction](#introduction)
 - [Installation](#installation)
-    - [Configuration](#configuration)
-    - [Custom Base URLs](#custom-base-urls)
-    - [Provider Support](#provider-support)
+  - [Configuration](#configuration)
+  - [Custom Base URLs](#custom-base-urls)
+  - [Provider Support](#provider-support)
 - [Agents](#agents)
-    - [Prompting](#prompting)
-    - [Conversation Context](#conversation-context)
-    - [Structured Output](#structured-output)
-    - [Attachments](#attachments)
-    - [Streaming](#streaming)
-    - [Broadcasting](#broadcasting)
-    - [Queueing](#queueing)
-    - [Tools](#tools)
-    - [Provider Tools](#provider-tools)
-    - [Middleware](#middleware)
-    - [Anonymous Agents](#anonymous-agents)
-    - [Agent Configuration](#agent-configuration)
+  - [Prompting](#prompting)
+  - [Conversation Context](#conversation-context)
+  - [Structured Output](#structured-output)
+  - [Attachments](#attachments)
+  - [Streaming](#streaming)
+  - [Broadcasting](#broadcasting)
+  - [Queueing](#queueing)
+  - [Tools](#tools)
+  - [Provider Tools](#provider-tools)
+  - [Middleware](#middleware)
+  - [Anonymous Agents](#anonymous-agents)
+  - [Agent Configuration](#agent-configuration)
 - [Images](#images)
 - [Audio (TTS)](#audio)
 - [Transcription (STT)](#transcription)
 - [Embeddings](#embeddings)
-    - [Querying Embeddings](#querying-embeddings)
-    - [Caching Embeddings](#caching-embeddings)
+  - [Querying Embeddings](#querying-embeddings)
+  - [Caching Embeddings](#caching-embeddings)
 - [Reranking](#reranking)
 - [Files](#files)
 - [Vector Stores](#vector-stores)
-    - [Adding Files to Stores](#adding-files-to-stores)
+  - [Adding Files to Stores](#adding-files-to-stores)
 - [Failover](#failover)
 - [Testing](#testing)
-    - [Agents](#testing-agents)
-    - [Images](#testing-images)
-    - [Audio](#testing-audio)
-    - [Transcriptions](#testing-transcriptions)
-    - [Embeddings](#testing-embeddings)
-    - [Reranking](#testing-reranking)
-    - [Files](#testing-files)
-    - [Vector Stores](#testing-vector-stores)
+  - [Agents](#testing-agents)
+  - [Images](#testing-images)
+  - [Audio](#testing-audio)
+  - [Transcriptions](#testing-transcriptions)
+  - [Embeddings](#testing-embeddings)
+  - [Reranking](#testing-reranking)
+  - [Files](#testing-files)
+  - [Vector Stores](#testing-vector-stores)
 - [Events](#events)
 
 <a name="introduction"></a>
@@ -85,6 +85,28 @@ XAI_API_KEY=
 ```
 
 The default models used for text, images, audio, transcription, and embeddings may also be configured in your application's `config/ai.php` configuration file.
+
+You may override the default models for a provider by adding a `models` key to the provider's configuration:
+
+```php
+'openai' => [
+    'driver' => 'openai',
+    'key' => env('OPENAI_API_KEY'),
+    'models' => [
+        'text' => [
+            'default' => 'gpt-5.2',
+            'cheapest' => 'gpt-5-nano',
+            'smartest' => 'gpt-5.2-pro',
+        ],
+        'embeddings' => [
+            'default' => 'text-embedding-3-large',
+            'dimensions' => 1536,
+        ],
+    ],
+],
+```
+
+The `cheapest` and `smartest` values correspond to the `#[UseCheapestModel]` and `#[UseSmartestModel]` [agent attributes](#agent-configuration).
 
 <a name="custom-base-urls"></a>
 ### Custom Base URLs
